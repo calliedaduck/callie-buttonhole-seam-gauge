@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buttonhole &amp; Seam Gauge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-row">
+        <div>
+          <h1>Buttonhole &amp; Seam Gauge</h1>
+          <p class="subtitle">Quiet spacing, slit length, and seam allowance for coat plackets.</p>
+        </div>
+        <div class="unit-switch" role="group" aria-label="Measurement unit">
+          <button type="button" class="unit-btn is-active" data-unit="mm" aria-pressed="true">mm</button>
+          <button type="button" class="unit-btn" data-unit="in" aria-pressed="false">in</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel controls-panel" aria-labelledby="controls-heading">
+        <div class="panel-header">
+          <h2 id="controls-heading">Measurements</h2>
+          <button type="button" id="reset-btn" class="text-btn">Reset defaults</button>
+        </div>
+
+        <form id="gauge-form" class="controls-grid" novalidate>
+          <div class="field">
+            <label for="placket-length">Placket length (<span class="unit-label">mm</span>)</label>
+            <input id="placket-length" name="placketLength" type="number" min="50" step="1" value="620">
+          </div>
+
+          <div class="field">
+            <label for="button-count">Button count</label>
+            <input id="button-count" name="buttonCount" type="number" min="2" max="16" step="1" value="5">
+          </div>
+
+          <div class="field">
+            <label for="top-offset">Top offset (<span class="unit-label">mm</span>)</label>
+            <input id="top-offset" name="topOffset" type="number" min="5" step="1" value="28">
+          </div>
+
+          <div class="field">
+            <label for="bottom-offset">Bottom offset (<span class="unit-label">mm</span>)</label>
+            <input id="bottom-offset" name="bottomOffset" type="number" min="5" step="1" value="140">
+          </div>
+
+          <div class="field">
+            <label for="button-diameter">Button diameter (<span class="unit-label">mm</span>)</label>
+            <input id="button-diameter" name="buttonDiameter" type="number" min="8" step="0.5" value="24">
+          </div>
+
+          <div class="field">
+            <label for="button-thickness">Button thickness (<span class="unit-label">mm</span>)</label>
+            <input id="button-thickness" name="buttonThickness" type="number" min="1" step="0.5" value="4">
+          </div>
+
+          <div class="field">
+            <label for="placket-width">Placket width (<span class="unit-label">mm</span>)</label>
+            <input id="placket-width" name="placketWidth" type="number" min="20" step="1" value="54">
+          </div>
+
+          <div class="field">
+            <label for="seam-allowance">Seam allowance (<span class="unit-label">mm</span>)</label>
+            <input id="seam-allowance" name="seamAllowance" type="number" min="3" step="0.5" value="15">
+          </div>
+        </form>
+
+        <p id="validation-note" class="validation-note" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-header">
+          <h2 id="preview-heading">Cloth Placket Preview</h2>
+          <span id="scale-badge" class="scale-badge">Live scale</span>
+        </div>
+
+        <div class="readouts" aria-label="Calculated dimensions">
+          <div class="readout-card">
+            <span class="readout-label">Buttonhole slit</span>
+            <strong id="out-slit" class="readout-value">28.0 mm</strong>
+          </div>
+          <div class="readout-card">
+            <span class="readout-label">Center spacing</span>
+            <strong id="out-spacing" class="readout-value">113.0 mm</strong>
+          </div>
+          <div class="readout-card">
+            <span class="readout-label">Clear gap</span>
+            <strong id="out-gap" class="readout-value">89.0 mm</strong>
+          </div>
+          <div class="readout-card">
+            <span class="readout-label">Seam line</span>
+            <strong id="out-seam" class="readout-value">15.0 mm</strong>
+          </div>
+        </div>
+
+        <div class="cloth-stage">
+          <svg id="placket-svg" viewBox="0 0 320 520" role="img" aria-label="Scaled coat placket diagram showing buttonholes and seam allowance">
+            <title>Coat placket layout</title>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Slit length = button diameter + button thickness. All measurements update live.</p>
+    </footer>
+  </div>
+</body>
+</html>
